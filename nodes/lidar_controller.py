@@ -90,17 +90,18 @@ class LidarController(Node):
     def scan_callback(self, scan):
         left_boundary = []
         right_boundary = []
-        split_angle = None
+        segments = []
         last = None
         boundary_jump = 0.7
         short_points = 20
         long_points = 30
+        max_range = 4.0
         
 
         for i, distance in enumerate(scan.ranges):
             # loof only forward
             angle = i * scan.angle_increment
-            if abs(scan.angle_min + i * scan.angle_increment) >= math.radians(135) or not math.isfinite(distance) or not (scan.range_min <= distance <= scan.range_max - 0.1):
+            if abs(scan.angle_min + i * scan.angle_increment) >= math.radians(135) or not math.isfinite(distance) or not (scan.range_min <= distance <= min(max_range, scan.range_max - 0.1)):
                 continue
             x = distance*math.cos(scan.angle_min + i * scan.angle_increment)
             y = distance*math.sin(scan.angle_min + i * scan.angle_increment)
@@ -109,14 +110,18 @@ class LidarController(Node):
                 last = np.array([x,y])
             dist = np.linalg.norm(curr-last)
 
-            if split_angle is None and dist > boundary_jump:
-                split_angle = angle + scan.angle_increment*0.5
-                
-            if split_angle is None:
-                left_boundary.append(curr)
-            else:
-                right_boundary.append(curr)
+            if dist > boundary_jump or not segments:
+                segments.append([])
+            segments[-1].append(curr)
             last = curr
+
+        def segment_at(target):
+            return min(segments, key=lambda seg: min(abs(math.atan2(p[1], p[0]) - target) for p in seg))
+        if segments:
+            left_boundary, right_boundary = segment_at(-math.pi / 2), segment_at(math.pi / 2)
+            if left_boundary is right_boundary:
+                left_boundary = segments[0]
+                right_boundary = [p for seg in segments[1:] for p in seg]
             
         right_boundary = right_boundary[::-1].copy()
             
