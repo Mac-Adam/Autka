@@ -15,16 +15,28 @@ Panels:
 Visualization Manager:
   Class: ""
   Displays:
-    - Alpha: 0.7
+    - Alpha: 0.699999988079071
+      Binary representation: false
+      Binary threshold: 100
       Class: rviz_default_plugins/Map
+      Color Scheme: map
+      Draw Behind: false
       Enabled: true
       Name: Occupancy Map
       Topic:
         Depth: 1
         Durability Policy: Transient Local
+        Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /map
+      Update Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /map_updates
+      Use Timestamp: false
       Value: true
     - Alpha: 0.5
       Cell Size: 0.5
@@ -352,10 +364,34 @@ Visualization Manager:
       Topic:
         Depth: 5
         Durability Policy: Volatile
-        Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /boundaries
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 255; 140; 0
+      Enabled: true
+      Head Diameter: 0.10
+      Head Length: 0.08
+      Line Style: Billboards
+      Line Width: 0.03
+      Name: Planner path
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0.06
+      Pose Color: 255; 180; 40
+      Pose Style: Arrows
+      Shaft Diameter: 0.04
+      Shaft Length: 0.09
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /planner_path
       Value: true
   Enabled: true
   Global Options:
@@ -392,10 +428,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.5399999618530273
+      Pitch: 1.0299999713897705
       Target Frame: base_footprint
       Value: Orbit (rviz)
-      Yaw: 0.3618701994419098
+      Yaw: 1.5468697547912598
     Saved: ~
 Window Geometry:
   ColorImage:
@@ -405,9 +441,9 @@ Window Geometry:
   Height: 1131
   Hide Left Dock: false
   Hide Right Dock: false
-  QMainWindow State: 000000ff00000000fd00000001000000000000019b00000415fc0200000003fb000000140043006f006c006f00720049006d0061006700650000000000ffffffff0000001600fffffffb000000100044006900730070006c006100790073010000003b00000278000000c700fffffffb0000000a0056006900650077007301000002b900000197000000a000ffffff000001fe0000041500000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd00000001000000000000019b00000415fc0200000003fb000000140043006f006c006f00720049006d0061006700650000000000ffffffff0000001600fffffffb000000100044006900730070006c006100790073010000003b00000278000000c700fffffffb0000000a0056006900650077007301000002b900000197000000a000ffffff000004850000041500000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Views:
     collapsed: false
-  Width: 927
-  X: 993
-  Y: 32
+  Width: 1574
+  X: 285
+  Y: 69
