@@ -4,7 +4,7 @@ from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.conditions import IfCondition
+from launch.conditions import IfCondition, UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration
 
@@ -25,6 +25,9 @@ def generate_launch_description():
     body_arg = DeclareLaunchArgument('body', default_value='shell', choices=['shell', 'open'])
     rviz_arg = DeclareLaunchArgument('rviz', default_value='true')
     slam_arg = DeclareLaunchArgument('slam', default_value='true')
+    planner_control_arg = DeclareLaunchArgument(
+        'planner_control', default_value='false',
+        description='Drive using the occupancy-grid planner')
     rviz_fixed_frame_arg = DeclareLaunchArgument(
         'rviz_fixed_frame', default_value='map')
     
@@ -105,11 +108,25 @@ def generate_launch_description():
     )
 
     
+    pursuit_command = [
+        'python3', os.path.join(pkg_dir, 'nodes', 'pure_pursuit.py'),
+        '--ros-args', '-p', 'use_sim_time:=true',
+    ]
     pure_pursuit = ExecuteProcess(
-        cmd=[
-            'python3', os.path.join(pkg_dir, 'nodes', 'pure_pursuit.py'),
-            '--ros-args', '-p', 'use_sim_time:=true',
-        ],
+        cmd=pursuit_command,
+        condition=UnlessCondition(LaunchConfiguration('planner_control')),
+        output='screen',
+    )
+    planner_pursuit = ExecuteProcess(
+        cmd=pursuit_command + ['-r', '/local_path:=/planner_follow_path'],
+        condition=IfCondition(LaunchConfiguration('planner_control')),
+        output='screen',
+    )
+
+    path_planner = Node(
+        package='roboracer_sim',
+        executable='path_planner',
+        parameters=[{'use_sim_time': True}],
         output='screen',
     )
 
@@ -117,6 +134,7 @@ def generate_launch_description():
         body_arg,
         rviz_arg,
         slam_arg,
+        planner_control_arg,
         rviz_fixed_frame_arg,
         robot_state_publisher,
         gazebo,
@@ -127,4 +145,6 @@ def generate_launch_description():
         occupancy_grid,
         lidar_controller,
         pure_pursuit,
+        planner_pursuit,
+        path_planner,
     ])
