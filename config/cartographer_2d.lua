@@ -36,5 +36,6 @@ TRAJECTORY_BUILDER_2D.missing_data_ray_length = 12.0
 TRAJECTORY_BUILDER_2D.use_imu_data = false
 TRAJECTORY_BUILDER_2D.num_accumulated_range_data = 1
 TRAJECTORY_BUILDER_2D.submaps.grid_options_2d.resolution = 0.05
+TRAJECTORY_BUILDER_2D.use_online_correlative_scan_matching = true
 
 return options
